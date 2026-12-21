@@ -39,6 +39,20 @@ func BenchmarkApplyPoolMemberRewards(b *testing.B) {
 	}
 }
 
+func BenchmarkValidateSnapshot(b *testing.B) {
+	snapshot, _ := genChunkedSnapshot(rand.New(rand.NewSource(1)), 1, 1000)
+	if err := validateSnapshot(snapshot); err != nil {
+		b.Fatal(err)
+	}
+	b.ReportAllocs()
+	b.ResetTimer()
+	for b.Loop() {
+		if err := validateSnapshot(snapshot); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
 // BenchmarkConwayRewardRound compares the existing reward paths on the
 // same synthetic million-delegator snapshot. Inputs are resident in both
 // cases. Neither path persists account credits.
